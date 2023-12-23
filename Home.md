@@ -1,6 +1,10 @@
-Welcome to the SkCheese wiki!
-Contents:
-
+# Welcome to the SkCheese wiki!
+# Contents:
+* Reverted Condition (if not)
+* All True?
+* Reverted Boolean
+* Run Function Section
+* Parsed As Type
 
 ## Reverted Condition (if not)
 This will revert the result or a condition. If the condition is not met, it will pass. Otherwise it won't.
