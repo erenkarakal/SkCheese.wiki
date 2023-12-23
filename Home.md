@@ -1,0 +1,67 @@
+Welcome to the SkCheese wiki!
+Contents:
+
+
+## Reverted Condition (if not)
+This will revert the result or a condition. If the condition is not met, it will pass. Otherwise it won't.
+```
+!<condition>
+```
+```
+on join:
+  if !player's gamemode is creative:
+    send "You are not in creative mode." to player
+```
+
+## All True?
+Checks if a list of booleans are all true.
+```
+%booleans%?
+```
+```
+if player.isSneaking() and player.isSprinting()?:
+```
+> [!WARNING]
+> This is only an example. Do not use skript-reflect for these simple checks Skript can already do.
+
+## Reverted Boolean
+Returns the opposite of a boolean, false if it is true, true if it is false.
+```
+!%boolean%
+```
+```
+set {ability::%player%} to !{ability::%player%}
+send "Toggled your ability!" to player
+```
+
+## Run Function Section
+Runs a function but each parameter will have their own entry. This is good for running functions with a lot of parameters. You can optionally store the return value.
+```
+(execute|run) function <function name> [and store it in %non literal objects%]
+```
+```
+function add(1: int, 2: int) :: number:
+  return {_1} + {_2}
+        
+execute function add and store it in {_result}:
+  1: 5
+  2: 10
+broadcast {_result} # 15
+```
+> [!TIP]
+> The order of the parameters don't matter. You can put "2" before "1".
+
+## Parsed As Type
+Parses a string as the given type, the difference between this and Skript's parse syntax is the type doesn't have to be hardcoded.
+```
+%string% parsed as type %non literal classinfo%
+```
+The following code checks if the user's input is a valid input for {variable}
+```
+set {_c} to class info of {variable}
+set {_new.value} to {_input} parsed as type {_c}
+if {_new.value} isn't set:
+  send "Please make sure the input is the same type as the old value." to player
+  stop
+set {variable} to {_new.value}
+```
