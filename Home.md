@@ -5,6 +5,7 @@
 - [*Reverted Boolean*](#reverted-boolean)
 - [*Run Function Section*](#run-function-section)
 - [*Parsed As Type*](#parsed-as-type)
+- [*Tree of List*](#tree-of-list)
 
 ## Reverted Condition (if not)
 This will revert the result or a condition. If the condition is not met, it will pass. Otherwise it won't.
@@ -68,4 +69,16 @@ if {_new.value} isn't set:
   send "Please make sure the input is the same type as the old value." to player
   stop
 set {variable} to {_new.value}
+```
+
+## Tree of List
+Recursively returns all indices of a list.
+```
+set {_var::1} to "a"
+set {_var::1::3} to "c"
+set {_var::2} to "b"
+              
+loop tree of {_var::*}:
+  send loop-branch       # 1, 2, 1::3
+  send {_var::%loop-branch%}  # "a", "b", "c"
 ```
