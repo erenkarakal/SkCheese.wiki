@@ -6,6 +6,8 @@
 - [*Run Function Section*](#run-function-section)
 - [*Parsed As Type*](#parsed-as-type)
 - [*Tree of List*](#tree-of-list)
+- [*Switch Cases*](#switch-cases)
+- [*Labels*](#labels)
 
 ## Reverted Condition (if not)
 This will revert the result or a condition. If the condition is not met, it will pass. Otherwise it won't.
@@ -81,4 +83,29 @@ set {_var::2} to "b"
 loop tree of {_var::*}:
   send loop-branch       # 1, 2, 1::3
   send {_var::%loop-branch%}  # "a", "b", "c"
+```
+
+## Switch Cases
+Switch cases in Skript! They are _slightly_ faster than Skript's else-if.
+```
+switch {_value}:
+  case 1:
+    broadcast "it is 1"
+  case 2:
+    broadcast "it is 2"
+  default:
+    broadcast "it is not 1 or 2"
+```
+> [!WARNING]
+> This feature is disabled by default. Enable it inside the config.
+
+## Labels
+Labels allow you to create _checkpoints_ in your code that you can jump to later, they are local to the structure just like local variables.
+```
+on load:
+  goto "a"
+  broadcast "this will not be broadcasted."
+
+  label a
+  broadcast "hello!!!"
 ```
