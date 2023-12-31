@@ -100,7 +100,7 @@ switch {_value}:
 > This feature is disabled by default. Enable it inside the config.
 
 ## Labels
-Labels allow you to create _checkpoints_ in your code that you can jump to later, they are local to the structure just like local variables.
+Labels allow you to create _checkpoints_ in your code that you can jump to later, they are local to the structure just like local variables. You can't have 2 labels with the same name unless they are in different structures.
 ```
 on load:
   goto "a"
