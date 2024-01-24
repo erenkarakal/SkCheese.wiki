@@ -8,6 +8,8 @@
 - [*Tree of List*](#tree-of-list)
 - [*Switch Cases*](#switch-cases)
 - [*Labels*](#labels)
+- [*Futures*](#futures)
+- [*Multi-line String*](#multi-line-string)
 
 ## Reverted Condition (if not)
 This will revert the result or a condition. If the condition is not met, it will pass. Otherwise it won't.
@@ -108,4 +110,30 @@ on load:
 
   label a
   broadcast "hello!!!"
+```
+
+## Futures
+Futures allow you to temporarily stop the code until you decide to continue it from another event. They can be used for stuff like waiting for the user to write something in chat and you can allow timeouts as well.
+```
+set {input::%player's uuid%} to new future with 15 second timeout
+send "Please type something in chat." to player
+wait for {input::%player's uuid%} and store the result in {_result}
+
+if {_result} isn't set:
+  send "You didn't type something within 15 seconds." to player
+  stop
+send "You typed %{_result}%!" to player
+```
+
+## Multi-line String
+Multi-line strings allow you to type a string in multiple lines rather than cram it all in one line. Similar to string builders or triple quotes in Java. These have very little to no performance advantage/disadvantage and purely exist to make your code prettier.
+```
+new string [joined with %string%] [stored in %object%]
+last string
+```
+```
+new string:
+  "line 1"
+  "line 2"
+broadcast last string
 ```
