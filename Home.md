@@ -115,6 +115,7 @@ on load:
 ## Futures
 Futures allow you to temporarily stop the code until you decide to continue it from another event. They can be used for stuff like waiting for the user to write something in chat and you can allow timeouts as well.
 ```
+...
 set {input::%player's uuid%} to new future with 15 second timeout
 send "Please type something in chat." to player
 wait for {input::%player's uuid%} and store the result in {_result}
@@ -123,6 +124,10 @@ if {_result} isn't set:
   send "You didn't type something within 15 seconds." to player
   stop
 send "You typed %{_result}%!" to player
+
+on chat:
+  {input::%player's uuid%} is set
+  complete {input::%player's uuid%} with message
 ```
 
 ## Multi-line String
