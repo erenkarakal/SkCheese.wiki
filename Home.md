@@ -12,7 +12,7 @@
 - [*Multi-line String*](#multi-line-string)
 
 ## Reverted Condition (if not)
-This will revert the result or a condition. If the condition is not met, it will pass. Otherwise it won't.
+This will revert the result of a condition. If the condition is not met, it will pass. Otherwise it won't.
 ```
 !<condition>
 ```
