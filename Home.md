@@ -10,7 +10,7 @@
 - [*Labels*](#labels)
 - [*Futures*](#futures)
 - [*Multi-line String*](#multi-line-string)
-- [*Wrapped Lists*](#wrapped-lists)
+- [*Wrapped List*](#wrapped-list)
 
 ## Reverted Condition (if not)
 This will revert the result of a condition. If the condition is not met, it will pass. Otherwise it won't.
@@ -142,7 +142,7 @@ new string:
 broadcast last string
 ```
 
-## Wrapped Lists
+## Wrapped List
 Wrapped lists allow you to convert a multi-dimensional list into a single object to be passed in functions. The following code is impossible with vanilla Skript (without doing some black magic).
 ```
 ...
