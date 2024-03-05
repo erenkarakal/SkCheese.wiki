@@ -10,6 +10,7 @@
 - [*Labels*](#labels)
 - [*Futures*](#futures)
 - [*Multi-line String*](#multi-line-string)
+- [*Wrapped Lists*](#wrapped-lists)
 
 ## Reverted Condition (if not)
 This will revert the result of a condition. If the condition is not met, it will pass. Otherwise it won't.
@@ -98,8 +99,6 @@ switch {_value}:
   default:
     broadcast "it is not 1 or 2"
 ```
-> [!WARNING]
-> This feature is disabled by default. Enable it inside the config.
 
 ## Labels
 Labels allow you to create _checkpoints_ in your code that you can jump to later, they are local to the structure just like local variables. You can't have 2 labels with the same name unless they are in different structures.
@@ -141,4 +140,18 @@ new string:
   "line 1"
   "line 2"
 broadcast last string
+```
+
+## Wrapped Lists
+Wrapped lists allow you to convert a multi-dimensional list into a single object to be passed in functions. The following code is impossible with vanilla Skript (without doing some black magic).
+```
+...
+set {_a::1::1} to "a"
+set {_a::2::1} to "b"
+set {_wl} to wrapped {_a::*}
+blob({_wl})
+
+function blob(wl: wrappedlist):
+  unwrap {_wl} into {_a::*}
+  broadcast {_a::1::1}      # "a" 
 ```
