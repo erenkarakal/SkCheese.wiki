@@ -11,6 +11,7 @@
 - [*Futures*](#futures)
 - [*Multi-line String*](#multi-line-string)
 - [*Wrapped List*](#wrapped-list)
+- [*Pairs*](#pairs)
 
 ## Reverted Condition (if not)
 This will revert the result of a condition. If the condition is not met, it will pass. Otherwise it won't.
@@ -154,4 +155,25 @@ blob({_wl})
 function blob(wl: wrappedlist):
   unwrap {_wl} into {_a::*}
   broadcast {_a::1::1}      # "a" 
+```
+
+## Pairs
+Pairs can be used to store 2 values as 1 value. This can be very useful for returning index - value from a function.  
+To create a pair, use the pair function. `pair(value1, value2)`  
+You can use `first/second value of %pair%` to get the values back.
+Here is an example leaderboard snippet:  
+```
+function leaderboard(var: wrappedlist, indices: int) :: pairs:
+  unwrap {_var} into {_scores::*}
+  set {_indices::*} to sorted indices of {_scores::*} in descending order
+
+  loop {_indices} times:
+    add pair({_indices::%loop-value%}, {_scores::%{_indices::%loop-value%}%}) to {_leaderboard::*}
+  return {_leaderboard::*}
+```
+and to use it:
+```
+set {_lb::*} to leaderboard((wrapped {_scores::*}), 2)
+loop {_lb::*}:
+  broadcast "%loop-iteration%. %first value of loop-value% - %second value of loop-value%"
 ```
