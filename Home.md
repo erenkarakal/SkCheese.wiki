@@ -16,11 +16,11 @@
 ## Reverted Condition (if not)
 This will revert the result of a condition. If the condition is not met, it will pass. Otherwise it won't.
 ```
-!<condition>
+!(<condition>)
 ```
 ```
 on join:
-  if !player's gamemode is creative:
+  if !(player's gamemode is creative):
     send "You are not in creative mode." to player
 ```
 
