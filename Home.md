@@ -160,7 +160,7 @@ function blob(wl: wrappedlist):
 ## Pairs
 Pairs can be used to store 2 values as 1 value. This can be very useful for returning index - value from a function.  
 To create a pair, use the pair function. `pair(value1, value2)`  
-You can use `first/second value of %pair%` to get the values back.
+You can use `first/second value of %pair%` to get the values back.  
 Here is an example leaderboard snippet:  
 ```
 function leaderboard(var: wrappedlist, indices: int) :: pairs:
