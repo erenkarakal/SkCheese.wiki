@@ -127,6 +127,7 @@ send "You typed %{_result}%!" to player
 
 on chat:
   {input::%player's uuid%} is set
+  delete {input::%player's uuid%}
   complete {input::%player's uuid%} with message
 ```
 
