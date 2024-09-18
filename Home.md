@@ -198,3 +198,7 @@ You don't need it if you don't know what this is, but if you are still intereste
 set {_result} to 0xFF - 0xAA
 set {_result} to 0b1100 | 0b0011
 ```
+
+## Evaluate
+Runs Skript code from a string as if it was run as an effect command. This shouldn't be used in production.
+`eval "broadcast 2+2"`
