@@ -14,7 +14,7 @@
 - [*Pairs*](#pairs)
 - [*Bitwise Operations*](#bitwise-operations)
 - [*Hexadecimal / Binary Numbers*](#hexadecimal--binary-numbers)
-- [*Eval*](#eval)
+- [*Evaluate*](#evaluate)
 
 ## Reverted Condition (if not)
 This will revert the result of a condition. If the condition is not met, it will pass. Otherwise, it won't.
