@@ -12,9 +12,11 @@
 - [*Multi-line String*](#multi-line-string)
 - [*Wrapped List*](#wrapped-list)
 - [*Pairs*](#pairs)
+- [*Bitwise Operations*](#bitwise-operations)
+- [*Hexadecimal / Binary Numbers*](#hexadecimal--binary-numbers)
 
 ## Reverted Condition (if not)
-This will revert the result of a condition. If the condition is not met, it will pass. Otherwise it won't.
+This will revert the result of a condition. If the condition is not met, it will pass. Otherwise, it won't.
 ```
 !(<condition>)
 ```
@@ -177,4 +179,22 @@ and to use it:
 set {_lb::*} to leaderboard((wrapped {_scores::*}), 2)
 loop {_lb::*}:
   broadcast "%loop-iteration%. %first value of loop-value% - %second value of loop-value%"
+```
+
+## Bitwise Operations
+You don't need it if you don't know what this is, but if you are still interested, check [this](https://en.wikipedia.org/wiki/Bitwise_operation).\
+\
+`%number% & %number%` - Bitwise AND\
+`%number% | %number%` - Bitwise inclusive OR\
+`%number% ^^ %number%` - Bitwise exclusive OR\
+`~%number%` - Unary bitwise complement\
+\
+`%number% << %number%` - Signed left shift\
+`%number% >> %number%` - Signed right shift\
+`%number% >>> %number%` - Unsigned right shift
+
+## Hexadecimal / Binary Numbers
+```
+set {_result} to 0xFF - 0xAA
+set {_result} to 0b1100 | 0b0011
 ```
