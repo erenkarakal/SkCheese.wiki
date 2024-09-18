@@ -202,7 +202,7 @@ set {_result} to 0b1100 | 0b0011
 
 ## Evaluate
 Runs Skript code from a string as if it was run as an effect command.\
-This shouldn't be used in production.\
+This shouldn't be used in production.
 ```
 eval[uate] %strings% [as %-commandsender%]
 ```
