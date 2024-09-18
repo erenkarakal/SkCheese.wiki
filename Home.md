@@ -13,6 +13,7 @@
 - [*Wrapped List*](#wrapped-list)
 - [*Pairs*](#pairs)
 - [*Bitwise Operations*](#bitwise-operations)
+- [*Bit at Index*](#bit-at-index)
 - [*Hexadecimal / Binary Numbers*](#hexadecimal--binary-numbers)
 - [*Evaluate*](#evaluate)
 
@@ -193,6 +194,16 @@ You don't need it if you don't know what this is, but if you are still intereste
 `%number% << %number%` - Signed left shift\
 `%number% >> %number%` - Signed right shift\
 `%number% >>> %number%` - Unsigned right shift
+
+## Bit at Index
+Gets the bit at the index of a number.
+```
+[the] %integer%(st|nd|rd|th) bit (in|of) %numbers%
+bit %integer% (in|of) %numbers%
+```
+```
+set {_first} to bit 1 of 150
+```
 
 ## Hexadecimal / Binary Numbers
 ```
