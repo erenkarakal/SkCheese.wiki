@@ -16,6 +16,7 @@
 - [*Bit at Index*](#bit-at-index)
 - [*Hexadecimal / Binary Numbers*](#hexadecimal--binary-numbers)
 - [*Evaluate*](#evaluate)
+- [*Runtime Warning / Error*](#runtime-warning--error)
 
 ## Reverted Condition (if not)
 This will revert the result of a condition. If the condition is not met, it will pass. Otherwise, it won't.
@@ -219,4 +220,11 @@ eval[uate] %strings% [as %-commandsender%]
 ```
 ```
 eval "broadcast 2+2"
+```
+
+## Runtime Warning / Error
+Throws a runtime warning or error.
+```
+throw runtime warning "This is WARNING."
+throw runtime error "This is an error >:("
 ```
