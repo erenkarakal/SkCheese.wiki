@@ -59,10 +59,15 @@ Runs a function but each parameter will have their own entry. This is good for r
 function add(1: int, 2: int) :: number:
   return {_1} + {_2}
         
-execute function add and store it in {_result}:
-  1: 5
-  2: 10
+set {_result} to function add with arguments:
+  1 set to 5
+  2 set to 10
 broadcast {_result} # 15
+
+# ignore the return value
+execute function add:
+  1 set to 5
+  2 set to 10
 ```
 > [!TIP]
 > The order of the parameters don't matter. You can put "2" before "1".
@@ -140,13 +145,12 @@ on chat:
 Multi-line strings allow you to type a string in multiple lines rather than cram it all in one line. Similar to string builders or triple quotes in Java. These have very little to no performance advantage/disadvantage and purely exist to make your code prettier.
 ```
 new string [joined with %string%] [stored in %object%]
-last string
 ```
 ```
-new string:
+set {_x} to new string:
   "line 1"
   "line 2"
-broadcast last string
+broadcast {_x}
 ```
 
 ## Wrapped List
