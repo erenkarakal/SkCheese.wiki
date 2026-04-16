@@ -17,6 +17,7 @@
 - [*Hexadecimal / Binary Numbers*](#hexadecimal--binary-numbers)
 - [*Evaluate*](#evaluate)
 - [*Runtime Warning / Error*](#runtime-warning--error)
+- [*Profiler Marker*](#profiler-marker)
 
 ## Reverted Condition (if not)
 This will revert the result of a condition. If the condition is not met, it will pass. Otherwise, it won't.
@@ -232,3 +233,19 @@ Throws a runtime warning or error.
 throw runtime warning "This is WARNING."
 throw runtime error "This is an error >:("
 ```
+
+## Profiler Marker
+> [!IMPORTANT]
+> 
+> This feature is exclusive to SkCheese 1.8-beta
+
+SkCheese allows you to place Spark profiler markers in your code, making it easier to find the bottlenecks of your code.\
+Profiler markers cannot contain delayed effects such as `wait` and AsyncEffects, since it tempers with the output.
+```
+on load:
+  profiler marker TestA:
+    loop 1000000 times:
+      set {_i} to sin(cos({_i}) * 5) * 10
+      set {_i} to sin(cos({_i}) * 5) * 10
+```
+<img width="772" height="184" alt="image" src="https://github.com/user-attachments/assets/c2768e3e-71c3-4891-8393-da35ebe50bf5" />
