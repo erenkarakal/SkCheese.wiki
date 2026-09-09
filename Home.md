@@ -235,10 +235,6 @@ throw runtime error "This is an error >:("
 ```
 
 ## Profiler Marker
-> [!IMPORTANT]
-> 
-> This feature is exclusive to SkCheese 1.8-beta
-
 SkCheese allows you to place Spark profiler markers in your code, making it easier to find the bottlenecks of your code.\
 Profiler markers cannot contain delayed effects such as `wait` and AsyncEffects, since it tempers with the output.
 ```
